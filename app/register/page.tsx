@@ -57,16 +57,16 @@ export default function RegisterPage() {
               <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#34443a]/25 font-serif text-lg text-[#34443a]">P</span>
               <span>
                 <span className="block font-serif text-lg tracking-[0.18em] text-[#303a31]">PAHIVARA</span>
-                <span className="block text-[8px] uppercase tracking-[0.26em] text-[#77766e]">The Gift of Rest</span>
+                <span className="block text-[8px] uppercase tracking-[0.26em] text-[#77766e]">Bicol · Philippines</span>
               </span>
             </Link>
 
             <Card className="gap-0 border-0 bg-transparent py-0 shadow-none">
               <CardHeader className="px-0 pb-7">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#9d8058]">A little more room to breathe</p>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#9d8058]">Bicol · The Gift of Rest</p>
                 <CardTitle className="mt-2 font-serif text-4xl font-normal tracking-[-0.02em] text-[#303a31]">Join Pahivara</CardTitle>
                 <CardDescription className="mt-2 text-sm leading-6 text-[#77766e]">
-                  Create an account and begin planning a stay made for slowing down.
+                  Create an account to discover rooms and manage your Pahivara experience.
                 </CardDescription>
               </CardHeader>
 
@@ -126,31 +126,41 @@ export default function RegisterPage() {
         </section>
 
         <section
-          className="relative order-1 hidden min-h-[650px] flex-col justify-between bg-cover bg-center p-10 text-white lg:order-2 lg:flex xl:p-14"
+          className="relative order-1 hidden min-h-[650px] flex-col justify-between overflow-hidden bg-[#34443a] p-10 text-white lg:order-2 lg:flex xl:p-14"
           style={{
             backgroundImage:
-              "linear-gradient(180deg,rgba(26,35,28,.26),rgba(26,35,28,.66)),url('https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=1400&q=85')",
+              "radial-gradient(ellipse at 68% 28%,rgba(195,167,123,.22),transparent 42%),linear-gradient(145deg,#465543 0%,#34443a 58%,#253329 100%)",
           }}
         >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 900 300"
+            preserveAspectRatio="xMidYMax slice"
+            className="absolute inset-x-0 bottom-0 h-[300px] w-full"
+          >
+            <path d="M0 275 130 252 245 238 340 226 450 40 565 222 665 235 770 250 900 267v33H0Z" fill="#d0b58a" opacity=".17" />
+            <path d="M0 283 130 262 245 252 340 238 450 40 565 237 665 248 770 260 900 278v22H0Z" fill="#1e2b23" opacity=".66" />
+            <path d="M0 280c150-18 205 20 345 1s210-13 305 1 152 6 250-4v22H0Z" fill="#18251d" opacity=".8" />
+          </svg>
           <div>
             <Link href={CONFIG.ROUTES.HOME} className="inline-flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/60 font-serif text-lg">P</span>
               <span>
                 <span className="block font-serif text-xl tracking-[0.18em]">PAHIVARA</span>
-                <span className="mt-1 block text-[9px] uppercase tracking-[0.27em] text-white/75">The Gift of Rest</span>
+                <span className="mt-1 block text-[9px] uppercase tracking-[0.27em] text-white/75">Bicol · The Gift of Rest</span>
               </span>
             </Link>
           </div>
-          <div className="max-w-md">
-            <p className="text-[10px] uppercase tracking-[0.28em] text-[#e2d4bd]">Your time, returned</p>
+          <div className="relative z-10 max-w-md">
+            <p className="text-[10px] uppercase tracking-[0.28em] text-[#e2d4bd]">Albay · Philippines</p>
             <h1 className="mt-4 font-serif text-5xl font-normal leading-[1.05] xl:text-6xl">
-              Somewhere between away and at home.
+              A warm Bicol welcome.
             </h1>
             <p className="mt-5 max-w-sm text-sm leading-7 text-white/80">
-              A warm welcome, the thoughtful details, and the freedom to let the day unfold.
+              Settle in, take your time, and discover a gentler rhythm beneath Mayon.
             </p>
           </div>
-          <p className="text-[9px] uppercase tracking-[0.24em] text-white/65">A considered collection · Since 2026</p>
+          <p className="relative z-10 text-[9px] uppercase tracking-[0.24em] text-white/65">A considered collection · Bicol, Philippines</p>
         </section>
       </div>
     </main>

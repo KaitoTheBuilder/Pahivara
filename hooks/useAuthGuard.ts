@@ -19,8 +19,10 @@ export function useAuthGuard({ requireAuth = true }: AuthGuardOptions = {}) {
     if (requireAuth && !userIsAuth) {
       router.replace(CONFIG.ROUTES.LOGIN);
     } else if (!requireAuth && userIsAuth) {
-      router.replace(CONFIG.ROUTES.DASHBOARD);
+      router.replace(CONFIG.ROUTES.HOME);
     } else {
+      // Auth is only readable after hydration because it is stored in localStorage.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsChecking(false);
     }
   }, [requireAuth, router]);

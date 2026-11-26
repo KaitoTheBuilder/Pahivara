@@ -1,61 +1,52 @@
 import { CONFIG } from "./config";
-import { getAccessToken } from "./auth";
+import { clearTokens, getAccessToken } from "./auth";
 
 interface FetchOptions extends RequestInit {
-  requiresAuth?: boolean;
-}
-
-function getErrorMessage(data: unknown): string {
-  if (typeof data === "string" && data.trim()) return data;
-
-  if (typeof data === "object" && data !== null && "message" in data) {
-    const message = data.message;
-    if (Array.isArray(message)) {
-      const messages = message.filter((item): item is string => typeof item === "string");
-      if (messages.length) return messages.join(", ");
-    }
-    if (typeof message === "string" && message.trim()) return message;
-  }
-
-  return "An unexpected error occurred.";
+    requiresAuth?: boolean;
 }
 
 export async function apiClient<T>(
-  endpoint: string,
-  options: FetchOptions = {}
+    endpoint: string,
+    options: FetchOptions = {}
 ): Promise<T> {
-  const { requiresAuth = false, headers, ...restOptions } = options;
+    const { requiresAuth = false, headers, ...restOptions } = options;
 
-  const defaultHeaders: Record<string, string> = {
-    "Content-Type": "application/json",
-  };
+    const defaultHeaders: Record<string, string> = {
+        "Content-Type": "application/json",
+    };
 
-  if (requiresAuth) {
-    const token = getAccessToken();
-    if (token) {
-      defaultHeaders["Authorization"] = `Bearer ${token}`;
+    if (requiresAuth) {
+        const token = getAccessToken();
+        if (token) {
+            defaultHeaders["Authorization"] = `Bearer ${token}`;
+        }
     }
-  }
 
-  const response = await fetch(`${CONFIG.API_BASE_URL}${endpoint}`, {
-    headers: {
-      ...defaultHeaders,
-      ...headers,
-    },
-    ...restOptions,
-  });
+    const response = await fetch(`${CONFIG.API_BASE_URL}${endpoint}`, {
+        headers: {
+            ...defaultHeaders,
+            ...headers,
+        },
+        ...restOptions,
+    });
 
-  const responseText = await response.text();
-  const contentType = response.headers.get("content-type") ?? "";
-  const data: unknown = responseText
-    ? contentType.includes("json")
-      ? JSON.parse(responseText)
-      : responseText
-    : undefined;
+    if (response.status === 401 && requiresAuth) {
+        clearTokens();
+        if (typeof window !== "undefined") {
+            window.location.href = CONFIG.ROUTES.LOGIN;
+        }
+        throw new Error("Session expired. Please log in again.");
+    }
 
-  if (!response.ok) {
-    throw new Error(getErrorMessage(data));
-  }
+    const text = await response.text();
+    const data = text ? JSON.parse(text) : {};
 
-  return data as T;
+    if (!response.ok) {
+        const errorMessage = Array.isArray(data.message)
+            ? data.message.join(", ")
+            : data.message || "An unexpected error occurred.";
+        throw new Error(errorMessage);
+    }
+
+    return data as T;
 }

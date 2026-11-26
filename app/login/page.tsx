@@ -51,7 +51,7 @@ export default function LoginPage() {
       }
 
       setTokens(data.accessToken.trim(), data.refreshToken);
-      router.replace(CONFIG.ROUTES.DASHBOARD);
+      router.replace(CONFIG.ROUTES.HOME);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "We could not sign you in. Please try again.");
     } finally {
@@ -60,34 +60,44 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen px-4 py-6 sm:px-8 sm:py-10">
-      <div className="pahivara-shell mx-auto grid min-h-[min(760px,calc(100vh-3rem))] max-w-6xl lg:grid-cols-[1.05fr_.95fr]">
+    <main className="min-h-screen bg-[radial-gradient(ellipse_at_85%_15%,rgba(195,167,123,0.12),transparent_38%)] px-4 py-6 sm:px-8 sm:py-10">
+      <div className="pahivara-shell mx-auto grid min-h-[min(760px,calc(100vh-8rem))] max-w-6xl lg:grid-cols-[1.05fr_.95fr]">
         <section
-          className="relative hidden min-h-[650px] flex-col justify-between bg-cover bg-center p-10 text-white lg:flex xl:p-14"
+          className="relative hidden min-h-[650px] flex-col justify-between overflow-hidden bg-[#34443a] p-10 text-white lg:flex xl:p-14"
           style={{
             backgroundImage:
-              "linear-gradient(180deg,rgba(26,35,28,.32),rgba(26,35,28,.64)),url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1400&q=85')",
+              "radial-gradient(ellipse at 68% 28%,rgba(195,167,123,.22),transparent 42%),linear-gradient(145deg,#465543 0%,#34443a 58%,#253329 100%)",
           }}
         >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 900 300"
+            preserveAspectRatio="xMidYMax slice"
+            className="absolute inset-x-0 bottom-0 h-[300px] w-full"
+          >
+            <path d="M0 275 130 252 245 238 340 226 450 40 565 222 665 235 770 250 900 267v33H0Z" fill="#d0b58a" opacity=".17" />
+            <path d="M0 283 130 262 245 252 340 238 450 40 565 237 665 248 770 260 900 278v22H0Z" fill="#1e2b23" opacity=".66" />
+            <path d="M0 280c150-18 205 20 345 1s210-13 305 1 152 6 250-4v22H0Z" fill="#18251d" opacity=".8" />
+          </svg>
           <div>
             <Link href={CONFIG.ROUTES.HOME} className="inline-flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/60 font-serif text-lg">P</span>
               <span>
                 <span className="block font-serif text-xl tracking-[0.18em]">PAHIVARA</span>
-                <span className="mt-1 block text-[9px] uppercase tracking-[0.27em] text-white/75">The Gift of Rest</span>
+                <span className="mt-1 block text-[9px] uppercase tracking-[0.27em] text-white/75">Bicol · The Gift of Rest</span>
               </span>
             </Link>
           </div>
-          <div className="max-w-md">
-            <p className="text-[10px] uppercase tracking-[0.28em] text-[#e2d4bd]">A softer way to travel</p>
+          <div className="relative z-10 max-w-md">
+            <p className="text-[10px] uppercase tracking-[0.28em] text-[#e2d4bd]">Albay · Philippines</p>
             <h1 className="mt-4 font-serif text-5xl font-normal leading-[1.05] xl:text-6xl">
-              Come back to what matters.
+              Kumusta. Make room for rest.
             </h1>
             <p className="mt-5 max-w-sm text-sm leading-7 text-white/80">
-              Thoughtfully chosen places for a slower pace, warmer welcomes, and the rest you deserve.
+              A Bicol-inspired home for considered stays, warm welcomes, and a slower rhythm beneath Mayon.
             </p>
           </div>
-          <p className="text-[9px] uppercase tracking-[0.24em] text-white/65">A considered collection · Since 2026</p>
+          <p className="relative z-10 text-[9px] uppercase tracking-[0.24em] text-white/65">A considered collection · Bicol, Philippines</p>
         </section>
 
         <section className="flex items-center justify-center px-5 py-10 sm:px-10 lg:px-12">
@@ -96,16 +106,21 @@ export default function LoginPage() {
               <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#34443a]/25 font-serif text-lg text-[#34443a]">P</span>
               <span>
                 <span className="block font-serif text-lg tracking-[0.18em] text-[#303a31]">PAHIVARA</span>
-                <span className="block text-[8px] uppercase tracking-[0.26em] text-[#77766e]">The Gift of Rest</span>
+                <span className="block text-[8px] uppercase tracking-[0.26em] text-[#77766e]">Bicol · Philippines</span>
               </span>
             </Link>
 
-            <Card className="gap-0 border-0 bg-transparent py-0 shadow-none">
+            <div className="mb-7 lg:hidden">
+              <p className="text-[9px] font-semibold uppercase tracking-[0.27em] text-[#9d8058]">Albay · Bicol Region</p>
+              <h1 className="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-[#303a31]">A softer landing, beneath Mayon.</h1>
+            </div>
+
+            <Card className="gap-0 rounded-2xl border border-[#e6e2d9] bg-[#fffefa] px-6 py-7 shadow-[0_18px_50px_rgba(38,43,37,0.07)] sm:px-8 sm:py-9 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
               <CardHeader className="px-0 pb-7">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#9d8058]">Your next pause awaits</p>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#9d8058]">Bicol · The Gift of Rest</p>
                 <CardTitle className="mt-2 font-serif text-4xl font-normal tracking-[-0.02em] text-[#303a31]">Welcome back</CardTitle>
                 <CardDescription className="mt-2 text-sm leading-6 text-[#77766e]">
-                  Sign in to manage your stays and discover somewhere new.
+                  Sign in to return to Pahivara home. Your Dashboard is there whenever you need it.
                 </CardDescription>
               </CardHeader>
 

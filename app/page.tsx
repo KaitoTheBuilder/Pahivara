@@ -1,97 +1,15 @@
-"use client";
-
-import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { CONFIG } from "@/lib/config";
-
-const stays = [
-  {
-    name: "The Serein House",
-    location: "Ubud, Bali",
-    destination: "Bali",
-    price: "$420",
-    note: "Garden villa · Breakfast included",
-    image:
-      "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85",
-  },
-  {
-    name: "Kiri no Mori",
-    location: "Kyoto, Japan",
-    destination: "Kyoto",
-    price: "$560",
-    note: "Private onsen · Forest view",
-    image:
-      "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=85",
-  },
-  {
-    name: "Casa della Quiete",
-    location: "Tuscany, Italy",
-    destination: "Tuscany",
-    price: "$485",
-    note: "Country estate · Slow living",
-    image:
-      "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=85",
-  },
-];
+import { SiteHeader } from "@/components/site-header";
 
 export default function Home() {
-  const [destination, setDestination] = useState("Everywhere");
-  const [guests, setGuests] = useState("2 guests");
-  const [searchSubmitted, setSearchSubmitted] = useState(false);
-
-  const visibleStays =
-    destination === "Everywhere"
-      ? stays
-      : stays.filter((stay) => stay.destination === destination);
-
-  const handleSearch = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setSearchSubmitted(true);
-    document.getElementById("stays")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <main>
       <div className="bg-[#34443a] px-4 py-2 text-center text-[10px] font-medium uppercase tracking-[0.2em] text-[#f8f6f1] sm:text-xs">
-        A quieter kind of escape <span className="mx-2 text-[#c3a77b]">—</span> Discover the Pahivara collection
+        Bicol, Philippines <span className="mx-2 text-[#c3a77b]">—</span> A quieter kind of escape
       </div>
 
-      <header className="relative z-10 mx-auto flex max-w-[1440px] items-center justify-between px-5 py-5 sm:px-8 lg:px-14">
-        <Link href={CONFIG.ROUTES.HOME} aria-label="Pahivara home" className="group flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#34443a]/25 font-serif text-lg text-[#34443a] transition group-hover:bg-[#34443a] group-hover:text-[#fffefa]">
-            P
-          </span>
-          <span>
-            <span className="block font-serif text-xl leading-none tracking-[0.19em] text-[#303a31]">PAHIVARA</span>
-            <span className="mt-1 block text-[9px] uppercase tracking-[0.29em] text-[#77766e]">The Gift of Rest</span>
-          </span>
-        </Link>
-
-        <nav aria-label="Main navigation" className="hidden items-center gap-9 md:flex">
-          <a href="#stays" className="text-sm text-[#4c514a] transition hover:text-[#a48559]">Stays</a>
-          <a href="#philosophy" className="text-sm text-[#4c514a] transition hover:text-[#a48559]">Our philosophy</a>
-          <a href="#journal" className="text-sm text-[#4c514a] transition hover:text-[#a48559]">The journal</a>
-        </nav>
-
-        <div className="flex items-center gap-2 sm:gap-4">
-          <Link
-            href={CONFIG.ROUTES.LOGIN}
-            className="hidden text-sm font-medium text-[#3c443c] transition hover:text-[#a48559] sm:inline"
-          >
-            Sign in
-          </Link>
-          <Link
-            href={CONFIG.ROUTES.REGISTER}
-            className="inline-flex h-10 items-center rounded-full bg-[#34443a] px-5 text-xs font-medium tracking-wide text-[#fffefa] transition hover:bg-[#26372d]"
-          >
-            Plan your stay
-          </Link>
-          <a href="#stays" className="inline-flex h-10 items-center rounded-full border border-[#e4e0d7] px-4 text-xs font-medium text-[#34443a] md:hidden">
-            Explore
-          </a>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14" aria-labelledby="hero-title">
         <div
@@ -101,144 +19,65 @@ export default function Home() {
               "linear-gradient(90deg, rgba(20,27,22,.58) 0%, rgba(20,27,22,.24) 48%, rgba(20,27,22,.03) 100%), linear-gradient(0deg, rgba(15,20,16,.22), transparent 55%), url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=2200&q=90')",
           }}
         >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 520 260"
+            className="pointer-events-none absolute bottom-0 right-[4%] hidden h-[38%] w-[42%] text-[#e2d4bd]/55 lg:block"
+          >
+            <path d="M12 245 118 226 184 214 260 30 339 214 414 230 508 244v16H12Z" fill="currentColor" opacity=".28" />
+            <path d="M0 250c83-15 145-8 221 1 77 9 123-8 184-4s83 5 115-2v15H0Z" fill="#19231c" opacity=".72" />
+            <path d="M260 30 286 95 270 88 260 30 248 91 233 100Z" fill="#fffefa" opacity=".38" />
+          </svg>
           <div className="relative z-[1] max-w-3xl px-7 pb-20 pt-24 text-[#fffefa] sm:px-12 sm:pb-24 lg:px-20 lg:pb-28">
             <p className="mb-5 text-[10px] font-medium uppercase tracking-[0.32em] text-[#e2d4bd] sm:text-xs">
-              A stay that brings you back to yourself
+              A Bicol welcome, rooted in place
             </p>
             <h1 id="hero-title" className="max-w-2xl font-serif text-6xl font-normal leading-[0.97] tracking-[-0.035em] sm:text-7xl lg:text-[92px]">
-              The art of<br />doing <em className="font-normal text-[#e2d4bd]">nothing.</em>
+              Find your quiet,<br />beneath <em className="font-normal text-[#e2d4bd]">Mayon.</em>
             </h1>
             <p className="mt-6 max-w-md text-sm leading-7 text-white/85 sm:text-base">
-              Considered places for unhurried mornings, open space, and the luxury of feeling entirely at ease.
+              A thoughtful home base for Albay mornings, warm local hospitality, and a slower way to discover the Bicol region.
             </p>
-            <a href="#stays" className="mt-9 inline-flex items-center border-b border-[#e2d4bd]/70 pb-2 text-xs font-medium uppercase tracking-[0.19em] text-white transition hover:border-white">
+            <Link href={CONFIG.ROUTES.ROOMS} className="mt-9 inline-flex items-center border-b border-[#e2d4bd]/70 pb-2 text-xs font-medium uppercase tracking-[0.19em] text-white transition hover:border-white">
               Find your somewhere
-            </a>
+            </Link>
           </div>
           <div className="absolute bottom-8 right-8 hidden items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-white/75 lg:flex">
             <span className="h-px w-9 bg-white/70" /> 01 / 03
           </div>
         </div>
 
-        <form
-          onSubmit={handleSearch}
-          className="relative z-[2] mx-auto -mt-7 grid max-w-5xl gap-2 rounded-xl border border-[#e6e1d8] bg-[#fffefa] p-3 shadow-[0_20px_60px_rgba(38,43,37,.11)] sm:grid-cols-2 sm:gap-0 sm:p-2 lg:grid-cols-[1.2fr_1fr_1fr_0.85fr_auto]"
-          aria-label="Search for a stay"
-        >
-          <label className="flex min-h-14 items-center px-4 sm:border-r sm:border-[#e9e5dd]">
-            <span className="min-w-0 flex-1">
-              <span className="block text-[9px] font-semibold uppercase tracking-[0.2em] text-[#77766e]">Destination</span>
-              <select
-                value={destination}
-                onChange={(event) => {
-                  setDestination(event.target.value);
-                  setSearchSubmitted(false);
-                }}
-                className="mt-1 w-full appearance-none bg-transparent text-sm text-[#303a31] outline-none"
-                aria-label="Choose a destination"
-              >
-                <option>Everywhere</option>
-                <option>Bali</option>
-                <option>Kyoto</option>
-                <option>Tuscany</option>
-              </select>
-            </span>
-          </label>
+        <div className="relative z-[2] mx-auto -mt-7 flex max-w-5xl flex-col gap-4 rounded-xl border border-[#e6e1d8] bg-[#fffefa] p-5 shadow-[0_20px_60px_rgba(38,43,37,.11)] sm:flex-row sm:items-center sm:justify-between sm:px-7">
+          <div>
+            <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#9d8058]">Albay · Bicol Region</p>
+            <p className="mt-1 font-serif text-xl text-[#303a31]">A considered stay, close to what makes Bicol special.</p>
+            <p className="mt-1 text-xs text-[#77766e]">Live room status and nightly rates from our inventory. Sign in to browse.</p>
+          </div>
+          <Link href={CONFIG.ROUTES.ROOMS} className="inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-[#34443a] px-6 text-xs font-medium uppercase tracking-[0.12em] text-[#fffefa] transition hover:bg-[#26372d]">
+            Browse rooms
+          </Link>
+        </div>
 
-          <label className="flex min-h-14 items-center px-4 sm:border-r sm:border-[#e9e5dd]">
-            <span className="min-w-0 flex-1">
-              <span className="block text-[9px] font-semibold uppercase tracking-[0.2em] text-[#77766e]">Check in</span>
-              <input type="date" className="mt-1 w-full bg-transparent text-xs text-[#555a53] outline-none" aria-label="Check-in date" />
-            </span>
-          </label>
-
-          <label className="flex min-h-14 items-center px-4 sm:border-r sm:border-[#e9e5dd]">
-            <span className="min-w-0 flex-1">
-              <span className="block text-[9px] font-semibold uppercase tracking-[0.2em] text-[#77766e]">Check out</span>
-              <input type="date" className="mt-1 w-full bg-transparent text-xs text-[#555a53] outline-none" aria-label="Check-out date" />
-            </span>
-          </label>
-
-          <label className="flex min-h-14 items-center px-4">
-            <span className="min-w-0 flex-1">
-              <span className="block text-[9px] font-semibold uppercase tracking-[0.2em] text-[#77766e]">Guests</span>
-              <select
-                value={guests}
-                onChange={(event) => setGuests(event.target.value)}
-                className="mt-1 w-full appearance-none bg-transparent text-sm text-[#303a31] outline-none"
-                aria-label="Number of guests"
-              >
-                <option>1 guest</option>
-                <option>2 guests</option>
-                <option>3 guests</option>
-                <option>4 guests</option>
-                <option>5+ guests</option>
-              </select>
-            </span>
-          </label>
-
-          <Button type="submit" className="h-12 rounded-full bg-[#34443a] px-6 text-xs font-medium uppercase tracking-[0.12em] text-[#fffefa] hover:bg-[#26372d] sm:col-span-2 lg:col-span-1">
-            Explore stays
-          </Button>
-        </form>
-
-        <div className="mx-auto flex max-w-5xl flex-col gap-3 px-2 pb-10 pt-5 text-[10px] uppercase tracking-[0.15em] text-[#77766e] sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="mx-auto flex max-w-5xl flex-col gap-3 px-2 pb-8 pt-5 text-[10px] uppercase tracking-[0.15em] text-[#77766e] sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <span>Small collection. Exceptional care.</span>
           <span>Personally selected, always</span>
         </div>
       </section>
 
-      <section id="stays" className="mx-auto max-w-[1440px] scroll-mt-8 px-5 pb-24 pt-16 sm:px-8 lg:px-14 lg:pb-32 lg:pt-20">
-        <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <section id="stays" className="mx-auto max-w-[1440px] px-5 pb-24 pt-12 sm:px-8 lg:px-14 lg:pb-32">
+        <div className="grid gap-8 rounded-xl bg-[#eeece4] p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center lg:px-14 lg:py-12">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#9d8058]">The Pahivara collection</p>
-            <h2 className="mt-3 font-serif text-4xl font-normal tracking-[-0.025em] text-[#303a31] sm:text-5xl">
-              Places to <em>pause.</em>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#9d8058]">A slower sort of stay</p>
+            <h2 className="mt-3 font-serif text-3xl font-normal tracking-[-0.025em] text-[#303a31] sm:text-4xl">
+              Find a little more room to breathe.
             </h2>
-            <p className="mt-3 max-w-lg text-sm leading-6 text-[#707168]">
-              Each stay is chosen for its sense of place, thoughtful details, and room to breathe.
+            <p className="mt-3 max-w-xl text-sm leading-6 text-[#707168]">
+              Explore our Bicol-inspired collection and browse the rooms currently listed in the live inventory.
             </p>
           </div>
-          <a href="#philosophy" className="inline-flex items-center text-xs font-medium uppercase tracking-[0.16em] text-[#34443a] hover:text-[#9d8058]">
-            Our point of view
-          </a>
-        </div>
-
-        {searchSubmitted && (
-          <p role="status" className="mb-5 text-sm text-[#5b645b]">
-            {visibleStays.length
-              ? `Showing our ${destination === "Everywhere" ? "signature" : destination} stays for ${guests}.`
-              : "We are thoughtfully growing this collection. Try another destination."}
-          </p>
-        )}
-
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {visibleStays.map((stay, index) => (
-            <article key={stay.name}>
-              <Link href={CONFIG.ROUTES.REGISTER} className="block">
-                <div
-                  className="pahivara-media relative aspect-[1.25]"
-                  style={{ backgroundImage: `url('${stay.image}')` }}
-                  role="img"
-                  aria-label={`${stay.name}, ${stay.location}`}
-                >
-                  <span className="absolute left-4 top-4 rounded-full bg-[#fffefa]/90 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.17em] text-[#3f493f] backdrop-blur-sm">
-                    {index === 0 ? "A Pahivara favourite" : "The considered collection"}
-                  </span>
-                </div>
-                <div className="flex items-start justify-between gap-4 pt-4">
-                  <div>
-                    <h3 className="font-serif text-2xl text-[#303a31]">{stay.name}</h3>
-                    <p className="mt-1 text-xs text-[#77766e]">{stay.location}</p>
-                    <p className="mt-3 text-xs text-[#77766e]">{stay.note}</p>
-                  </div>
-                  <p className="shrink-0 pt-1 text-right text-sm font-medium text-[#34443a]">
-                    {stay.price}<span className="block pt-1 text-[9px] font-normal uppercase tracking-[0.15em] text-[#77766e]">per night</span>
-                  </p>
-                </div>
-              </Link>
-            </article>
-          ))}
+          <Link href={CONFIG.ROUTES.ROOMS} className="inline-flex h-11 w-fit items-center rounded-full border border-[#34443a]/30 px-6 text-xs font-medium uppercase tracking-[0.12em] text-[#34443a] transition hover:bg-[#34443a] hover:text-white">
+            Explore rooms
+          </Link>
         </div>
       </section>
 
@@ -254,7 +93,7 @@ export default function Home() {
               Nothing to prove.<br />Nowhere else to be.
             </h2>
             <p className="mt-6 text-sm leading-7 text-[#676a61]">
-              We believe the most meaningful journeys leave space for stillness. Pahivara brings together quietly beautiful places and the people who care for them—so you can leave the details to us, and return to what matters.
+              Inspired by Mayon’s quiet strength and the warmth of Filipino hospitality, Pahivara is a place to slow down, reconnect, and experience Albay at your own pace.
             </p>
             <Link href={CONFIG.ROUTES.REGISTER} className="mt-8 inline-flex items-center border-b border-[#34443a]/35 pb-2 text-xs font-medium uppercase tracking-[0.17em] text-[#34443a] transition hover:border-[#9d8058] hover:text-[#9d8058]">
               Get to know us
@@ -263,10 +102,55 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="questions" className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-14 lg:py-24">
+        <div className="mb-10 max-w-2xl">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#9d8058]">A few helpful details</p>
+          <h2 className="mt-3 font-serif text-4xl font-normal tracking-[-0.025em] text-[#303a31] sm:text-5xl">Before you settle in.</h2>
+        </div>
+        <div className="grid gap-10 lg:grid-cols-[1.2fr_.8fr]">
+          <div className="divide-y divide-[#e6e2d9] border-y border-[#e6e2d9]">
+            <article className="py-5">
+              <h3 className="font-serif text-xl text-[#303a31]">Can I reserve a room online?</h3>
+              <p className="mt-2 text-sm leading-6 text-[#707168]">
+                Online reservations are not available yet. You can email us about a room and we’ll confirm dates and guest capacity with you. An inquiry does not confirm a reservation.
+              </p>
+            </article>
+            <article className="py-5">
+              <h3 className="font-serif text-xl text-[#303a31]">What does room availability mean?</h3>
+              <p className="mt-2 text-sm leading-6 text-[#707168]">
+                The room list shows the latest inventory status. Date-specific availability and guest capacity are confirmed by our team when you inquire.
+              </p>
+            </article>
+            <article className="py-5">
+              <h3 className="font-serif text-xl text-[#303a31]">What is the cancellation policy?</h3>
+              <p className="mt-2 text-sm leading-6 text-[#707168]">
+                Our cancellation policy is coming soon. We’ll share the applicable terms with you before any reservation is confirmed.
+              </p>
+            </article>
+          </div>
+          <aside className="flex flex-col justify-between rounded-xl bg-[#eeece4] p-7 sm:p-9">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#9d8058]">A note from our guests</p>
+              <h3 className="mt-3 font-serif text-2xl text-[#303a31]">Your stories belong here.</h3>
+              <p className="mt-3 text-sm leading-6 text-[#707168]">
+                We don’t have guest reviews to share just yet. We’ll feature genuine feedback here when it’s available.
+              </p>
+            </div>
+            <div className="mt-8 border-t border-[#d9d5ca] pt-5">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#77766e]">Need a hand?</p>
+              <a href={`mailto:${CONFIG.CONTACT_EMAIL}`} className="mt-2 inline-flex break-all text-sm font-medium text-[#34443a] underline decoration-[#34443a]/30 underline-offset-4 hover:decoration-[#34443a]">
+                {CONFIG.CONTACT_EMAIL}
+              </a>
+              <p className="mt-2 text-xs text-[#77766e]">Email us with questions about rooms or your stay.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
       <section id="journal" className="mx-auto flex max-w-[1440px] flex-col gap-5 px-5 py-16 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-14 lg:py-20">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#9d8058]">A note from Pahivara</p>
-          <h2 className="mt-3 max-w-2xl font-serif text-3xl font-normal text-[#303a31] sm:text-4xl">Make room for a little more rest.</h2>
+          <h2 className="mt-3 max-w-2xl font-serif text-3xl font-normal text-[#303a31] sm:text-4xl">A little more rest, the Bicol way.</h2>
         </div>
         <Link href={CONFIG.ROUTES.REGISTER} className="inline-flex h-12 w-fit items-center rounded-full bg-[#34443a] px-7 text-xs font-medium uppercase tracking-[0.14em] text-[#fffefa] transition hover:bg-[#26372d]">
           Begin your journey
@@ -281,6 +165,9 @@ export default function Home() {
           </div>
           <p className="text-xs text-[#77766e]">Thoughtfully finding your somewhere.</p>
           <div className="flex gap-5 text-xs text-[#4c514a]">
+            <Link href={CONFIG.ROUTES.ROOMS} className="hover:text-[#9d8058]">Rooms</Link>
+            <a href="#questions" className="hover:text-[#9d8058]">FAQs</a>
+            <a href={`mailto:${CONFIG.CONTACT_EMAIL}`} className="hover:text-[#9d8058]">Contact</a>
             <Link href={CONFIG.ROUTES.LOGIN} className="hover:text-[#9d8058]">Sign in</Link>
             <Link href={CONFIG.ROUTES.REGISTER} className="hover:text-[#9d8058]">Join Pahivara</Link>
           </div>
